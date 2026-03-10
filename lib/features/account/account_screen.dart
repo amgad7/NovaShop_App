@@ -36,7 +36,9 @@ class AccountScreen extends StatelessWidget {
           AccountItemWidget(
             iconPath: AppAssets.box,
             title: "My Orders",
-            onTap: () {},
+            onTap: () {
+              context.pushNamed(AppRoutes.ordersScreen);
+            },
           ),
           const Divider(
             thickness: 8,
@@ -45,7 +47,9 @@ class AccountScreen extends StatelessWidget {
           AccountItemWidget(
             iconPath: AppAssets.details,
             title: "My Details",
-            onTap: () {},
+            onTap: () {
+              context.pushNamed(AppRoutes.profileDetailsScreen);
+            },
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -65,7 +69,9 @@ class AccountScreen extends StatelessWidget {
           AccountItemWidget(
             iconPath: AppAssets.question,
             title: "FAQ",
-            onTap: () {},
+            onTap: () {
+              context.pushNamed(AppRoutes.faqScreen);
+            },
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -74,7 +80,9 @@ class AccountScreen extends StatelessWidget {
           AccountItemWidget(
             iconPath: AppAssets.help,
             title: "Help Center",
-            onTap: () {},
+            onTap: () {
+              context.pushNamed(AppRoutes.helpCenterScreen);
+            },
           ),
           const HeightSpace(16),
           Divider(
@@ -110,6 +118,7 @@ class AccountScreen extends StatelessWidget {
       ),
     );
   }
+
   showDialoge(BuildContext parentContext) {
     showDialog(
       context: parentContext,

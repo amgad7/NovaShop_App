@@ -14,14 +14,34 @@ class HomeRepo {
       final response =
           await _dioHelper.getRequest(endPoint: ApiEndpoints.products);
       if (response.statusCode == 200) {
-        List<ProductsModel> productsModel = (response.data as List)
+        // DummyJSON wraps products in {"products": [...]}
+        final List productsJson = response.data['products'] as List;
+        List<ProductsModel> productsModel = productsJson
             .map(
               (e) => ProductsModel.fromJson(e),
             )
             .toList();
         return Right(productsModel);
       } else {
-        return Left("somthing went wrong");
+        return Left("something went wrong");
+      }
+    } catch (e) {
+      return Left(e.toString());
+    }
+  }
+
+  Future<Either<String, List<ProductsModel>>> searchProducts(
+      String query) async {
+    try {
+      final response = await _dioHelper.getRequest(
+          endPoint: "${ApiEndpoints.products}/search?q=$query");
+      if (response.statusCode == 200) {
+        final List productsJson = response.data['products'] as List;
+        List<ProductsModel> productsModel =
+            productsJson.map((e) => ProductsModel.fromJson(e)).toList();
+        return Right(productsModel);
+      } else {
+        return Left("something went wrong");
       }
     } catch (e) {
       return Left(e.toString());
@@ -31,16 +51,16 @@ class HomeRepo {
   Future<Either<String, List<ProductsModel>>> getProductsCategories(
       String catName) async {
     try {
+      // DummyJSON: /products/category/{slug}
       final response = await _dioHelper.getRequest(
-          endPoint:
-              "${ApiEndpoints.products}${ApiEndpoints.catProducts}/$catName");
+          endPoint: "${ApiEndpoints.catProducts}/$catName");
       if (response.statusCode == 200) {
-        List<ProductsModel> productsModel = (response.data as List)
-            .map((json) => ProductsModel.fromJson(json))
-            .toList();
+        final List productsJson = response.data['products'] as List;
+        List<ProductsModel> productsModel =
+            productsJson.map((json) => ProductsModel.fromJson(json)).toList();
         return Right(productsModel);
       } else {
-        return Left("somthing went wrong");
+        return Left("something went wrong");
       }
     } catch (e) {
       return Left(e.toString());
@@ -53,11 +73,12 @@ class HomeRepo {
           await _dioHelper.getRequest(endPoint: ApiEndpoints.categories);
 
       if (response.statusCode == 200) {
+        // DummyJSON /products/category-list returns ["beauty", "fragrances", ...]
         List<String> categories = categoriesModelFromJson(response.data);
         categories.insert(0, "All");
         return Right(categories);
       } else {
-        return Left("somthing went wrong");
+        return Left("something went wrong");
       }
     } catch (e) {
       return Left(e.toString());

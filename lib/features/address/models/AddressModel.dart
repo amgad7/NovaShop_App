@@ -5,9 +5,10 @@ class AddressModel {
     this.email,
     this.username,
     this.password,
-    this.name,
+    this.firstName,
+    this.lastName,
     this.phone,
-    this.v,
+    this.image,
   });
 
   AddressModel.fromJson(dynamic json) {
@@ -17,18 +18,21 @@ class AddressModel {
     email = json['email'];
     username = json['username'];
     password = json['password'];
-    name = json['name'] != null ? Name.fromJson(json['name']) : null;
+    firstName = json['firstName'];
+    lastName = json['lastName'];
     phone = json['phone'];
-    v = json['__v'];
+    image = json['image'];
   }
+
   Address? address;
   int? id;
   String? email;
   String? username;
   String? password;
-  Name? name;
+  String? firstName;
+  String? lastName;
   String? phone;
-  int? v;
+  String? image;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -39,90 +43,78 @@ class AddressModel {
     map['email'] = email;
     map['username'] = username;
     map['password'] = password;
-    if (name != null) {
-      map['name'] = name?.toJson();
-    }
+    map['firstName'] = firstName;
+    map['lastName'] = lastName;
     map['phone'] = phone;
-    map['__v'] = v;
-    return map;
-  }
-}
-
-class Name {
-  Name({
-    this.firstname,
-    this.lastname,
-  });
-
-  Name.fromJson(dynamic json) {
-    firstname = json['firstname'];
-    lastname = json['lastname'];
-  }
-  String? firstname;
-  String? lastname;
-
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['firstname'] = firstname;
-    map['lastname'] = lastname;
+    map['image'] = image;
     return map;
   }
 }
 
 class Address {
   Address({
-    this.geolocation,
+    this.address,
     this.city,
-    this.street,
-    this.number,
-    this.zipcode,
+    this.state,
+    this.stateCode,
+    this.postalCode,
+    this.coordinates,
+    this.country,
   });
 
   Address.fromJson(dynamic json) {
-    geolocation = json['geolocation'] != null
-        ? Geolocation.fromJson(json['geolocation'])
-        : null;
+    address = json['address'];
     city = json['city'];
-    street = json['street'];
-    number = json['number'];
-    zipcode = json['zipcode'];
+    state = json['state'];
+    stateCode = json['stateCode'];
+    postalCode = json['postalCode'];
+    coordinates = json['coordinates'] != null
+        ? Coordinates.fromJson(json['coordinates'])
+        : null;
+    country = json['country'];
   }
-  Geolocation? geolocation;
+
+  String? address;
   String? city;
-  String? street;
-  int? number;
-  String? zipcode;
+  String? state;
+  String? stateCode;
+  String? postalCode;
+  Coordinates? coordinates;
+  String? country;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    if (geolocation != null) {
-      map['geolocation'] = geolocation?.toJson();
-    }
+    map['address'] = address;
     map['city'] = city;
-    map['street'] = street;
-    map['number'] = number;
-    map['zipcode'] = zipcode;
+    map['state'] = state;
+    map['stateCode'] = stateCode;
+    map['postalCode'] = postalCode;
+    if (coordinates != null) {
+      map['coordinates'] = coordinates?.toJson();
+    }
+    map['country'] = country;
     return map;
   }
 }
 
-class Geolocation {
-  Geolocation({
+class Coordinates {
+  Coordinates({
     this.lat,
-    this.long,
+    this.lng,
   });
 
-  Geolocation.fromJson(dynamic json) {
-    lat = json['lat'];
-    long = json['long'];
+  Coordinates.fromJson(dynamic json) {
+    lat = (json['lat'] as num?)?.toDouble();
+    lng = (json['lng'] as num?)?.toDouble();
   }
-  String? lat;
-  String? long;
+
+  double? lat;
+  double? lng;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['lat'] = lat;
-    map['long'] = long;
+    map['lng'] = lng;
     return map;
   }
 }

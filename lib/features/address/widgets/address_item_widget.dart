@@ -6,8 +6,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class AddressItemWidget extends StatelessWidget {
   final String address;
   final String addressDetails;
-  const AddressItemWidget(
-      {super.key, required this.address, required this.addressDetails});
+  final String? phone;
+  final String? postalCode;
+  const AddressItemWidget({
+    super.key,
+    required this.address,
+    required this.addressDetails,
+    this.phone,
+    this.postalCode,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,12 +22,13 @@ class AddressItemWidget extends StatelessWidget {
       padding: EdgeInsets.only(bottom: 16.h),
       child: Container(
         alignment: Alignment.center,
-        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey, width: 0.5),
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
               Icons.place_outlined,
@@ -28,13 +36,26 @@ class AddressItemWidget extends StatelessWidget {
               size: 32.sp,
             ),
             const WidthSpace(16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(address, style: AppStyles.black15BoldStyle),
-                const HeightSpace(8),
-                Text(addressDetails, style: AppStyles.grey12MediumStyle),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(address, style: AppStyles.black15BoldStyle),
+                  const HeightSpace(8),
+                  Text(addressDetails, style: AppStyles.grey12MediumStyle),
+                  if (phone != null && phone!.isNotEmpty) ...[
+                    const HeightSpace(4),
+                    Text(phone!,
+                        style: AppStyles.grey12MediumStyle
+                            .copyWith(color: Colors.blueGrey)),
+                  ],
+                  if (postalCode != null && postalCode!.isNotEmpty) ...[
+                    const HeightSpace(4),
+                    Text("Postal Code: $postalCode",
+                        style: AppStyles.grey12MediumStyle),
+                  ],
+                ],
+              ),
             )
           ],
         ),

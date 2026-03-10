@@ -9,14 +9,18 @@ class CustomTextField extends StatelessWidget {
   final bool? isPassword;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
-  const CustomTextField(
-      {super.key,
-      this.hintText,
-      this.suffixIcon,
-      this.width,
-      this.isPassword,
-      this.controller,
-      this.validator});
+  final Function(String)? onChanged;
+
+  const CustomTextField({
+    super.key,
+    this.hintText,
+    this.suffixIcon,
+    this.width,
+    this.isPassword,
+    this.controller,
+    this.validator,
+    this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +29,7 @@ class CustomTextField extends StatelessWidget {
         child: TextFormField(
             controller: controller,
             validator: validator,
+            onChanged: onChanged,
             autofocus: false,
             obscureText: isPassword ?? false,
             cursorColor: AppColors.primaryColor,

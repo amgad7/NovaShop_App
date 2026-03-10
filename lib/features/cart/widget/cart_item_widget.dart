@@ -1,14 +1,14 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_app/core/styling/app_styles.dart';
 import 'package:ecommerce_app/core/widgets/spacing_widgets.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../models/add_to_cart_model.dart';
 import '../models/cart_model.dart';
 
 class CartItemWidget extends StatelessWidget {
-  final Product product;
+  final CartProduct product;
   const CartItemWidget({super.key, required this.product});
 
   @override
@@ -24,13 +24,34 @@ class CartItemWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 83.w,
-              height: 79.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8.r),
-                color: Colors.grey,
-              ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: product.thumbnail != null
+                  ? CachedNetworkImage(
+                      imageUrl: product.thumbnail!,
+                      width: 83.w,
+                      height: 79.h,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        width: 83.w,
+                        height: 79.h,
+                        color: Colors.grey[300],
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        width: 83.w,
+                        height: 79.h,
+                        color: Colors.grey,
+                        child: Icon(Icons.image_not_supported),
+                      ),
+                    )
+                  : Container(
+                      width: 83.w,
+                      height: 79.h,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.r),
+                        color: Colors.grey,
+                      ),
+                    ),
             ),
             WidthSpace(16),
             Expanded(
@@ -40,11 +61,14 @@ class CartItemWidget extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                       " ${product.productId}",
-                        style: AppStyles.black15BoldStyle,
+                      Expanded(
+                        child: Text(
+                          product.title ?? "Product",
+                          style: AppStyles.black15BoldStyle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      Spacer(),
                       Icon(
                         Icons.delete,
                         color: Colors.red,
@@ -55,7 +79,7 @@ class CartItemWidget extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        "1200 \$",
+                        "${product.price?.toStringAsFixed(2) ?? '0.00'} \$",
                         style: AppStyles.black15BoldStyle,
                       ),
                       Spacer(),
@@ -80,7 +104,7 @@ class CartItemWidget extends StatelessWidget {
                           ),
                           WidthSpace(8),
                           Text(
-                            "1",
+                            "${product.quantity ?? 1}",
                             style: AppStyles.black15BoldStyle,
                           ),
                           WidthSpace(8),

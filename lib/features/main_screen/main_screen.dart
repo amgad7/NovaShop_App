@@ -40,9 +40,9 @@ class _MainScreenState extends State<MainScreen> {
       ),
       CartScreen(),
       BlocProvider(
-  create: (context) => sl<AuthCubit>(),
-  child: AccountScreen(),
-),
+        create: (context) => sl<AuthCubit>(),
+        child: AccountScreen(),
+      ),
     ];
 
     super.initState();
@@ -64,7 +64,7 @@ class _MainScreenState extends State<MainScreen> {
             currentIndex = value;
           });
           if (value == 1) {
-            context.read<CartCubit>().getCart("1");
+            context.read<CartCubit>().getCart();
           }
         },
         items: [

@@ -16,16 +16,16 @@ GetIt sl = GetIt.instance;
 
 void setupServiceLocator() {
   DioHelper dio = DioHelper();
-
+//Dio Helper
   sl.registerSingleton<DioHelper>(dio);
-
+  // storage helper
   sl.registerLazySingleton(() => StorageHelper());
-
+//Repos
   sl.registerLazySingleton(() => AuthRepo(sl()));
   sl.registerLazySingleton(() => HomeRepo(sl()));
   sl.registerLazySingleton(() => AddressRepo(sl()));
   sl.registerLazySingleton(() => CartRepo(sl()));
-
+//cubit
   sl.registerFactory(() => AuthCubit(sl()));
   sl.registerFactory(() => ProductCubit(sl()));
   sl.registerFactory(() => CategoriesCubit(sl()));

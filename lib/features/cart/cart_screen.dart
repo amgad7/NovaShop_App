@@ -48,22 +48,28 @@ class CartScreen extends StatelessWidget {
                     const HeightSpace(20),
                     TitlePriceWidget(
                       title: "Sub Total",
-                      price: state is CartLoaded ? "1190 \$" : "---- \$",
+                      price: state is CartLoaded
+                          ? "${state.cartsModel.total?.toStringAsFixed(2) ?? '0.00'} \$"
+                          : "---- \$",
                     ),
                     TitlePriceWidget(
-                      title: "VAT (16 %)",
-                      price: state is CartLoaded ? "1190 \$" : "--- \$",
+                      title: "Discount",
+                      price: state is CartLoaded
+                          ? "-${((state.cartsModel.total ?? 0) - (state.cartsModel.discountedTotal ?? 0)).toStringAsFixed(2)} \$"
+                          : "--- \$",
                     ),
                     TitlePriceWidget(
                       title: "Shipping Fees",
-                      price: state is CartLoaded ? "1190 \$" : "-- \$",
+                      price: state is CartLoaded ? "Free" : "-- \$",
                     ),
                     const HeightSpace(20),
                     const Divider(),
                     const HeightSpace(20),
                     TotalPriceWidget(
                       title: "Total",
-                      price: state is CartLoaded ? "1190 \$" : "---- \$",
+                      price: state is CartLoaded
+                          ? "${state.cartsModel.discountedTotal?.toStringAsFixed(2) ?? '0.00'} \$"
+                          : "---- \$",
                     ),
                     const HeightSpace(20),
                     PrimayButtonWidget(

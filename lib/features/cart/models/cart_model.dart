@@ -8,56 +8,89 @@ String cartsModelToJson(CartsModel data) => json.encode(data.toJson());
 class CartsModel {
   int? id;
   int? userId;
-  DateTime? date;
-  List<Product>? products;
-  int? v;
+  List<CartProduct>? products;
+  double? total;
+  double? discountedTotal;
+  int? totalProducts;
+  int? totalQuantity;
 
   CartsModel({
     this.id,
     this.userId,
-    this.date,
     this.products,
-    this.v,
+    this.total,
+    this.discountedTotal,
+    this.totalProducts,
+    this.totalQuantity,
   });
 
   factory CartsModel.fromJson(Map<String, dynamic> json) => CartsModel(
         id: json["id"],
         userId: json["userId"],
-        date: json["date"] == null ? null : DateTime.parse(json["date"]),
         products: json["products"] == null
             ? []
-            : List<Product>.from(
-                json["products"]!.map((x) => Product.fromJson(x))),
-        v: json["__v"],
+            : List<CartProduct>.from(
+                json["products"]!.map((x) => CartProduct.fromJson(x))),
+        total: (json["total"] as num?)?.toDouble(),
+        discountedTotal: (json["discountedTotal"] as num?)?.toDouble(),
+        totalProducts: json["totalProducts"],
+        totalQuantity: json["totalQuantity"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "userId": userId,
-        "date": date?.toIso8601String(),
         "products": products == null
             ? []
             : List<dynamic>.from(products!.map((x) => x.toJson())),
-        "__v": v,
+        "total": total,
+        "discountedTotal": discountedTotal,
+        "totalProducts": totalProducts,
+        "totalQuantity": totalQuantity,
       };
 }
 
-class Product {
-  int? productId;
+class CartProduct {
+  int? id;
+  String? title;
+  double? price;
   int? quantity;
+  double? total;
+  double? discountPercentage;
+  double? discountedTotal;
+  String? thumbnail;
 
-  Product({
-    this.productId,
+  CartProduct({
+    this.id,
+    this.title,
+    this.price,
     this.quantity,
+    this.total,
+    this.discountPercentage,
+    this.discountedTotal,
+    this.thumbnail,
   });
 
-  factory Product.fromJson(Map<String, dynamic> json) => Product(
-        productId: json["productId"],
+  factory CartProduct.fromJson(Map<String, dynamic> json) => CartProduct(
+        id: json["id"],
+        title: json["title"],
+        price: (json["price"] as num?)?.toDouble(),
         quantity: json["quantity"],
+        total: (json["total"] as num?)?.toDouble(),
+        discountPercentage: (json["discountPercentage"] as num?)?.toDouble(),
+        discountedTotal: (json["discountedTotal"] as num?)?.toDouble() ??
+            (json["discountedPrice"] as num?)?.toDouble(),
+        thumbnail: json["thumbnail"],
       );
 
   Map<String, dynamic> toJson() => {
-        "productId": productId,
+        "id": id,
+        "title": title,
+        "price": price,
         "quantity": quantity,
+        "total": total,
+        "discountPercentage": discountPercentage,
+        "discountedTotal": discountedTotal,
+        "thumbnail": thumbnail,
       };
 }

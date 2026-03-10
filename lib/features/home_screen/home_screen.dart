@@ -59,6 +59,19 @@ class _HomeScreenState extends State<HomeScreen> {
               CustomTextField(
                 width: 270.w,
                 hintText: "Search For Clothes",
+                onChanged: (value) {
+                  if (value.isNotEmpty) {
+                    context.read<ProductCubit>().searchProducts(value);
+                  } else {
+                    if (selectedCat == "All") {
+                      context.read<ProductCubit>().getProducts();
+                    } else {
+                      context
+                          .read<ProductCubit>()
+                          .getProductsCategories(selectedCat);
+                    }
+                  }
+                },
               ),
               const WidthSpace(8),
               Container(

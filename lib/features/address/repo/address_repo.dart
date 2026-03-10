@@ -10,11 +10,11 @@ class AddressRepo {
   AddressRepo(this._dioHelper);
 
   Future<Either<String, AddressModel>> getAddress(String id) async {
-    final response =
-        await _dioHelper.getRequest(endPoint: "${ApiEndpoints.address}/$id");
     try {
-      AddressModel addressModel = AddressModel.fromJson(response.data);
+      final response =
+          await _dioHelper.getRequest(endPoint: "${ApiEndpoints.users}/$id");
       if (response.statusCode == 200) {
+        AddressModel addressModel = AddressModel.fromJson(response.data);
         return Right(addressModel);
       } else {
         return Left("Something went wrong");

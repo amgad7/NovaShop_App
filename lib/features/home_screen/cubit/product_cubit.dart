@@ -16,9 +16,25 @@ class ProductCubit extends Cubit<ProductState> {
     response.fold((l) => emit(ProductError(l)), (r) => emit(ProductSuccess(r)));
   }
 
-  void getProductsCategories(String catName) async {
+  Future<void> getProductsCategories(String catName) async {
     emit(ProductLoading());
-    final response = await _homeRepo.getProductsCategories(catName);
-    response.fold((l) => emit(ProductError(l)), (r) => emit(ProductSuccess(r)));
+    final res = await _homeRepo.getProductsCategories(catName);
+    res.fold(
+      (l) {
+        emit(ProductError(l));
+      },
+      (r) {
+        emit(ProductSuccess(r));
+      },
+    );
+  }
+
+  Future<void> searchProducts(String query) async {
+    emit(ProductLoading());
+    final res = await _homeRepo.searchProducts(query);
+    res.fold(
+      (l) => emit(ProductError(l)),
+      (r) => emit(ProductSuccess(r)),
+    );
   }
 }

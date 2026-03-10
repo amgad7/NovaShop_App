@@ -1,11 +1,11 @@
 class ApiEndpoints {
-  static const String baseUrl = "https://fakestoreapi.com";
+  static const String baseUrl = "https://dummyjson.com";
 
-  static const String register = "/users";
+  static const String register = "/users/add";
   static const String login = "/auth/login";
   static const String products = "/products";
-  static const String categories = "/products/categories";
+  static const String categories = "/products/category-list";
   static const String carts = "/carts";
-  static const String catProducts = "/category";
-  static const String address = "/users";
+  static const String catProducts = "/products/category";
+  static const String users = "/users";
 }

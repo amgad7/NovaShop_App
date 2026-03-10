@@ -5,6 +5,8 @@ import 'package:ecommerce_app/core/utils/animated_snack_dialog.dart';
 import 'package:ecommerce_app/core/widgets/primay_button_widget.dart';
 import 'package:ecommerce_app/core/widgets/spacing_widgets.dart';
 import 'package:ecommerce_app/features/home_screen/models/ProductsModel.dart';
+import 'package:ecommerce_app/core/utils/storage_helper.dart';
+import 'package:ecommerce_app/core/utils/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,10 +37,10 @@ class ProductScreen extends StatelessWidget {
                   Container(
                     width: 341.w,
                     height: 341.h,
-                    child:
-                        Hero(
-                          tag: "product${products.title}",
-                            child: CachedNetworkImage(imageUrl: "${products.image ?? ""}")),
+                    child: Hero(
+                        tag: "product${products.title}",
+                        child: CachedNetworkImage(
+                            imageUrl: "${products.image ?? ""}")),
                   ),
                   const HeightSpace(12),
                   Text(
@@ -62,9 +64,9 @@ class ProductScreen extends StatelessWidget {
                             )
                           : SizedBox.shrink(),
                       const WidthSpace(2),
-                      products.rating != null
+                      products.stock != null
                           ? Text(
-                              "(${products.rating!.count} Reviews)",
+                              "(${products.stock} in stock)",
                               style: AppStyles.grey12MediumStyle.copyWith(
                                   fontWeight: FontWeight.bold, fontSize: 15.sp),
                             )
@@ -137,10 +139,15 @@ class ProductScreen extends StatelessWidget {
                               color: Colors.white,
                               size: 16.sp,
                             ),
-                            onPress: () {
-                              context
-                                  .read<CartCubit>()
-                                  .addToCart("1", products);
+                            onPress: () async {
+                              final userIdStr =
+                                  await sl<StorageHelper>().getUserId();
+                              final userId = userIdStr ?? "1";
+                              if (context.mounted) {
+                                context
+                                    .read<CartCubit>()
+                                    .addToCart(userId, products);
+                              }
                             },
                           );
                         },

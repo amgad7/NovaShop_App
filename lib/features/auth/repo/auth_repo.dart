@@ -26,6 +26,11 @@ class AuthRepo {
         if (loginResponseModel.token != null) {
           await sl<StorageHelper>().saveToken(loginResponseModel.token!);
 
+          // Save user ID for cart and address calls
+          if (loginResponseModel.id != null) {
+            await sl<StorageHelper>().saveUserId(loginResponseModel.id!);
+          }
+
           return Right(loginResponseModel);
         } else {
           return const Left("token is null");
@@ -35,9 +40,44 @@ class AuthRepo {
       }
     } catch (e) {
       if (e is DioException) {
-        return Left(e.response.toString());
+        return Left(e.response?.data?['message']?.toString() ??
+            e.message ??
+            e.toString());
       }
 
+      return Left(e.toString());
+    }
+  }
+
+  Future<Either<String, bool>> register({
+    required String fullname,
+    required String username,
+    required String password,
+  }) async {
+    try {
+      final response = await _dioHelper.postRequest(
+        endPoint: ApiEndpoints.register,
+        data: {
+          "firstName": fullname.split(' ').first,
+          "lastName": fullname.split(' ').length > 1
+              ? fullname.split(' ').sublist(1).join(' ')
+              : '',
+          "username": username,
+          "password": password,
+        },
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return const Right(true);
+      } else {
+        return Left(response.toString());
+      }
+    } catch (e) {
+      if (e is DioException) {
+        return Left(e.response?.data?['message']?.toString() ??
+            e.message ??
+            e.toString());
+      }
       return Left(e.toString());
     }
   }

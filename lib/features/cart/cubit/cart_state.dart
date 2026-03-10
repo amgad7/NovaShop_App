@@ -19,14 +19,12 @@ final class CartError extends CartState {
 
 final class CartAddToCart extends CartState {}
 
-final class CartAddToCartSuccess extends CartState{
+final class CartAddToCartSuccess extends CartState {
   final CartsModel cartsModel;
   CartAddToCartSuccess(this.cartsModel);
-
 }
 
 final class CartAddToCartError extends CartState {
   final String message;
   CartAddToCartError(this.message);
 }
-

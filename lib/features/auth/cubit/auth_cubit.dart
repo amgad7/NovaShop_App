@@ -24,7 +24,24 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  void logout(){
+  void register({
+    required String fullname,
+    required String username,
+    required String password,
+  }) async {
+    emit(AuthLoadingState());
+    final res = await _authRepo.register(
+      fullname: fullname,
+      username: username,
+      password: password,
+    );
+    res.fold(
+      (l) => emit(AuthErrorState(l)),
+      (r) => emit(RegisterSuccessState("Account created successfully!")),
+    );
+  }
+
+  void logout() {
     sl<StorageHelper>().deleteToken();
   }
 }

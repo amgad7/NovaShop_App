@@ -7,6 +7,11 @@ class ProductsModel {
     this.category,
     this.image,
     this.rating,
+    this.stock,
+    this.brand,
+    this.discountPercentage,
+    this.thumbnail,
+    this.images,
   });
 
   ProductsModel.fromJson(dynamic json) {
@@ -16,21 +21,48 @@ class ProductsModel {
     if (json['price'] != null) {
       price = json['price'] is int
           ? (json['price'] as int).toDouble()
-          : json['price'] as double?;
+          : (json['price'] as num?)?.toDouble();
     }
 
     description = json['description'];
     category = json['category'];
-    image = json['image'];
-    rating = json['rating'] != null ? Rating.fromJson(json['rating']) : null;
+
+    // DummyJSON uses 'thumbnail' for the main image
+    thumbnail = json['thumbnail'];
+    image = json['thumbnail'];
+
+    // DummyJSON images array
+    if (json['images'] != null) {
+      images = List<String>.from(json['images']);
+    }
+
+    // DummyJSON 'rating' is a direct number, not an object
+    if (json['rating'] != null) {
+      rating = Rating(
+        rate: (json['rating'] as num).toDouble(),
+      );
+    }
+
+    stock = json['stock'];
+    brand = json['brand'];
+
+    if (json['discountPercentage'] != null) {
+      discountPercentage = (json['discountPercentage'] as num?)?.toDouble();
+    }
   }
+
   int? id;
   String? title;
   double? price;
   String? description;
   String? category;
   String? image;
+  String? thumbnail;
+  List<String>? images;
   Rating? rating;
+  int? stock;
+  String? brand;
+  double? discountPercentage;
 }
 
 class Rating {

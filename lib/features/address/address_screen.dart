@@ -41,9 +41,11 @@ class AddressScreen extends StatelessWidget {
                     return SingleChildScrollView(
                       child: AddressItemWidget(
                         address:
-                            "${state.addressModel.address?.street ?? ''}, ${state.addressModel.address?.city ?? ''}",
+                            "${state.addressModel.address?.address ?? ''}, ${state.addressModel.address?.city ?? ''}\n${state.addressModel.address?.state ?? ''}, ${state.addressModel.address?.country ?? ''}",
                         addressDetails:
-                            "${state.addressModel.email ?? 'No email'}",
+                            "${state.addressModel.firstName ?? ''} ${state.addressModel.lastName ?? ''} - ${state.addressModel.email ?? 'No email'}",
+                        phone: state.addressModel.phone,
+                        postalCode: state.addressModel.address?.postalCode,
                       ),
                     );
                   } else {

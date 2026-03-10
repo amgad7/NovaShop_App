@@ -8,12 +8,26 @@ class CartRepo {
   final DioHelper _dioHelper;
   CartRepo(this._dioHelper);
 
-  Future<Either<String, CartsModel>> getCart(String id) async {
-    final response =
-        await _dioHelper.getRequest(endPoint: "${ApiEndpoints.carts}/$id");
+  Future<Either<String, CartsModel>> getCart(String userId) async {
     try {
+      // DummyJSON: /carts/user/{userId} returns {"carts": [...]}
+      final response = await _dioHelper.getRequest(
+          endPoint: "${ApiEndpoints.carts}/user/$userId");
       if (response.statusCode == 200) {
-        return Right(CartsModel.fromJson(response.data));
+        final List cartsJson = response.data['carts'] as List;
+        if (cartsJson.isNotEmpty) {
+          return Right(CartsModel.fromJson(cartsJson.first));
+        } else {
+          // Return an empty cart if no carts exist
+          return Right(CartsModel(
+            id: 0,
+            userId: int.tryParse(userId),
+            products: [],
+            total: 0,
+            totalProducts: 0,
+            totalQuantity: 0,
+          ));
+        }
       } else {
         return Left("Something went wrong");
       }
@@ -23,27 +37,25 @@ class CartRepo {
   }
 
   Future<Either<String, CartsModel>> addToCart({
-    required String id,
+    required String userId,
     required ProductsModel product,
   }) async {
     try {
-      final response = await _dioHelper
-          .putRequest(endPoint: "${ApiEndpoints.carts}/$id", data: {
-        "id": id,
-        "userId": 1,
-        "products": [
-          {
-            "id": product.id,
-            "title": product.title,
-            "price": product.price.toString(),
-            "description": product.description,
-            "category": product.category,
-            "image": product.image,
-          }
-        ]
-      });
-      CartsModel cartsModel = CartsModel.fromJson(response.data);
-      if (response.statusCode == 200) {
+      // DummyJSON: POST /carts/add with {userId, products: [{id, quantity}]}
+      final response = await _dioHelper.postRequest(
+        endPoint: "${ApiEndpoints.carts}/add",
+        data: {
+          "userId": int.tryParse(userId) ?? 1,
+          "products": [
+            {
+              "id": product.id,
+              "quantity": 1,
+            }
+          ]
+        },
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        CartsModel cartsModel = CartsModel.fromJson(response.data);
         return Right(cartsModel);
       } else {
         return Left("Something went wrong");

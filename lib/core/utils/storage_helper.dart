@@ -17,4 +17,16 @@ class StorageHelper {
   Future<void> deleteToken() async {
     await storage.delete(key: "token");
   }
+
+  Future<void> saveUserId(int id) async {
+    await storage.write(key: "userId", value: id.toString());
+  }
+
+  Future<String?> getUserId() async {
+    return await storage.read(key: "userId");
+  }
+
+  Future<void> deleteUserId() async {
+    await storage.delete(key: "userId");
+  }
 }

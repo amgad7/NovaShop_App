@@ -13,6 +13,10 @@ import 'package:go_transitions/go_transitions.dart';
 import '../../features/address/cubit/address_cubit.dart';
 import '../../features/home_screen/models/ProductsModel.dart';
 import '../../features/splash_screen/splash_screen.dart';
+import '../../features/account/profile_details_screen.dart';
+import '../../features/account/orders_screen.dart';
+import '../../features/account/faq_screen.dart';
+import '../../features/account/help_center_screen.dart';
 import '../utils/service_locator.dart';
 
 class RouterGenerationConfig {
@@ -34,7 +38,10 @@ class RouterGenerationConfig {
     GoRoute(
       name: AppRoutes.registerScreen,
       path: AppRoutes.registerScreen,
-      builder: (context, state) => const RegisterScreen(),
+      builder: (context, state) => BlocProvider(
+        create: (context) => sl<AuthCubit>(),
+        child: const RegisterScreen(),
+      ),
     ),
     GoRoute(
       name: AppRoutes.mainScreen,
@@ -57,9 +64,32 @@ class RouterGenerationConfig {
       name: AppRoutes.addressScreen,
       path: AppRoutes.addressScreen,
       builder: (context, state) => BlocProvider(
-        create: (context) => sl<AddressCubit>()..getAddress("2"),
+        create: (context) => sl<AddressCubit>()..getAddress(),
         child: AddressScreen(),
       ),
+    ),
+    GoRoute(
+      name: AppRoutes.profileDetailsScreen,
+      path: AppRoutes.profileDetailsScreen,
+      builder: (context, state) => BlocProvider(
+        create: (context) => sl<AddressCubit>()..getAddress(),
+        child: const ProfileDetailsScreen(),
+      ),
+    ),
+    GoRoute(
+      name: AppRoutes.ordersScreen,
+      path: AppRoutes.ordersScreen,
+      builder: (context, state) => const OrdersScreen(),
+    ),
+    GoRoute(
+      name: AppRoutes.faqScreen,
+      path: AppRoutes.faqScreen,
+      builder: (context, state) => const FaqScreen(),
+    ),
+    GoRoute(
+      name: AppRoutes.helpCenterScreen,
+      path: AppRoutes.helpCenterScreen,
+      builder: (context, state) => const HelpCenterScreen(),
     ),
   ]);
 }

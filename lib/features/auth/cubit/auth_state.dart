@@ -12,6 +12,11 @@ final class AuthSuccessState extends AuthState {
   AuthSuccessState(this.message);
 }
 
+final class RegisterSuccessState extends AuthState {
+  final String message;
+  RegisterSuccessState(this.message);
+}
+
 final class AuthErrorState extends AuthState {
   final String message;
   AuthErrorState(this.message);
